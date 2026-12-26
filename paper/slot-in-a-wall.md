@@ -1,9 +1,8 @@
----
-title: "How much heat passes a slot in a wall?"
-subtitle: "Natural convection between a warm and a cold chamber, in two dimensions, with OpenFOAM, Elmer and pdae-asymp"
-author: "Foad S. Farimani"
-date: "December 2026"
----
+# How much heat passes a slot in a wall?
+
+*Natural convection between a warm and a cold chamber, in two dimensions, with OpenFOAM, Elmer and pdae-asymp*
+
+Foad S. Farimani, December 2026
 
 ## Summary
 
@@ -13,14 +12,16 @@ With all lengths in proportion to the slot height $D$ and a temperature differen
 
 * Up to about 2 mm the air hardly matters. The heat is conducted, 0.11 W per metre of slot.
 * At 5 mm convection has nearly doubled the heat. At 10 mm it is five times conduction, at 30 mm about thirty times.
-* At 50 mm the heat flow is 6.0 W per metre, about fifty times conduction. The flow needs some 700 free-fall times to settle.
+* At 50 mm the heat flow is 6.0 W per metre, about fifty times conduction. The flow needs four and a half minutes to settle.
 * For the case that started this work, a slot of 0.2 m in a room of 2 m × 2 m, the heat flow keeps fluctuating around 18.7 W per metre. The slot could pass six times as much. What limits the heat is the air layer on the two outer walls.
 
 At 10 mm OpenFOAM and Elmer are 2 % apart on the finest grid. Extrapolated to vanishing cells they agree within 0.5 %. Elmer covers slots up to 20 mm; the results for larger ones come from OpenFOAM alone. Both programs were driven by the same parametric model in Elmer Studio, which had to be extended and repaired first; the repairs are listed in section 7.
 
 ## 1. The problem
 
-![Temperature and streamlines at four sizes, OpenFOAM. All lengths are scaled with D. The first three are steady, the last is a moment of a fluctuating flow.](figures/fields.png)
+![Temperature and streamlines at four sizes, OpenFOAM](figures/fields.png)
+
+*Temperature and streamlines at four sizes, OpenFOAM. All lengths are scaled with D. The first three are steady, the last is a moment of a fluctuating flow.*
 
 Two chambers, each $5D$ deep and $10D$ high, are joined by a horizontal slot of height $D$ in the middle of a wall that is $0.1D$ thick. The outer vertical walls are held at 303 K and 293 K. The top, the bottom and the wall with the slot are insulated. All walls stop the air. The model is two-dimensional: the slot is infinitely long in the third direction, and heat flows are per metre of slot.
 
@@ -32,19 +33,19 @@ The four mechanisms are gravity acting on density differences, viscous diffusion
 
 $$\nabla\cdot\mathbf u = 0$$
 
-$$\rho\left(\frac{\partial\mathbf u}{\partial t} + \mathbf u\cdot\nabla\mathbf u\right) = -\nabla p + \mu\nabla^2\mathbf u - \rho\beta(T-T_0)\,\mathbf g$$
+$$\rho\left(\frac{\partial\mathbf u}{\partial t} + \mathbf u\cdot\nabla\mathbf u\right) = -\nabla p + \mu\nabla^2\mathbf u - \rho\beta(T-T_0) \mathbf g$$
 
 $$\rho c_p\left(\frac{\partial T}{\partial t} + \mathbf u\cdot\nabla T\right) = k\nabla^2 T$$
 
 The heat that passes the slot has an advected and a conducted part,
 
-$$Q = \int_{slot}\rho c_p\,u\,(T-T_0)\,dy \;-\; \int_{slot} k\,\frac{\partial T}{\partial x}\,dy .$$
+$$Q = \int_{slot}\rho c_p u (T-T_0) dy  -  \int_{slot} k \frac{\partial T}{\partial x} dy .$$
 
-In a steady state it equals the heat that leaves the warm wall and the heat that enters the cold wall. The results below are given as $Q/(k\,\Delta T)$, a pure number. One unit is 0.262 W/m.
+In a steady state it equals the heat that leaves the warm wall and the heat that enters the cold wall. The results below are given as $Q/(k \Delta T)$, a pure number. One unit is 0.262 W/m.
 
 With the proportions fixed, only one parameter is left besides the Prandtl number, the Rayleigh number
 
-$$Ra_D = \frac{g\,\beta\,\Delta T\,D^3}{\nu\,\alpha} = 9.6\cdot 10^8\ \mathrm{m^{-3}}\cdot D^3 .$$
+$$Ra_D = \frac{g \beta \Delta T D^3}{\nu \alpha} = 9.6\cdot 10^8\ \mathrm{m^{-3}}\cdot D^3 .$$
 
 It is 1 at $D$ = 1 mm, 960 at 10 mm and 7.7·10⁶ at 200 mm. With the height of the chamber in place of $D$ it is a thousand times larger.
 
@@ -52,19 +53,19 @@ It is 1 at $D$ = 1 mm, 960 at 10 mm and 7.7·10⁶ at 200 mm. With the height of
 
 **Small slots: conduction.** For an infinitely thin wall the conducted heat follows from a conformal map:
 
-$$\frac{Q_0}{k\,\Delta T} = \frac{1}{\;2W/H + \frac{2}{\pi}\ln\frac{1}{\sin(\pi D/2H)}\;}$$
+$$\frac{Q_0}{k \Delta T} = \frac{1}{2W/H + \frac{2}{\pi}\ln\frac{1}{\sin(\pi D/2H)}}$$
 
 $W$ is the depth and $H$ the height of a chamber. Here this is 0.4585. A wall of finite thickness lets a little less through.
 
-**Large slots: Bernoulli.** Warm and cold air at rest on the two sides differ in pressure in proportion to the distance from the middle of the slot. Without friction the air reaches the speed $\sqrt{2g\beta\,\delta T\,|y|}$. Integrated over half the slot, with a discharge coefficient $C_d$:
+**Large slots: Bernoulli.** Warm and cold air at rest on the two sides differ in pressure in proportion to the distance from the middle of the slot. Without friction the air reaches the speed $\sqrt{2g\beta \delta T |y|}$. Integrated over half the slot, with a discharge coefficient $C_d$:
 
-$$Q_{slot} = \frac{C_d}{3}\,\rho c_p\,\delta T\,\sqrt{g\beta\,\delta T}\;D^{3/2}$$
+$$Q_{slot} = \frac{C_d}{3} \rho c_p \delta T \sqrt{g\beta \delta T}D^{3/2}$$
 
 This is the classical inviscid theory of openings in partitions, which goes back to Brown and Solvason [1]. Nansteel and Greif [3] measured a related case, a box with a partition that leaves a gap. $\delta T$ is the difference between the air on the two sides, not between the outer walls.
 
-**The outer walls.** The heat must also cross a layer of air on each outer wall. For a laminar layer on a wall of height $H$ with the difference $\delta T_w$ the usual estimate is $Q_{wall} = 0.52\,k\,\delta T_w\,Ra_{H,w}^{1/4}$.
+**The outer walls.** The heat must also cross a layer of air on each outer wall. For a laminar layer on a wall of height $H$ with the difference $\delta T_w$ the usual estimate is $Q_{wall} = 0.52 k \delta T_w Ra_{H,w}^{1/4}$.
 
-These three resistances lie in series: $\delta T + 2\,\delta T_w = \Delta T$. With $C_d$ = 0.6, a customary value, and nothing fitted, this gives the dashed line in the figure of section 5. It ignores that the air in the chambers becomes layered, so it can only be a guide. It does say one thing clearly. At $D$ = 200 mm the slot would pass 122 W/m if the full 10 K were present across it. The layers on the outer walls allow only a fraction of that: the estimate is 12.5 W/m.
+These three resistances lie in series: $\delta T + 2 \delta T_w = \Delta T$. With $C_d$ = 0.6, a customary value, and nothing fitted, this gives the dashed line in the figure of section 5. It ignores that the air in the chambers becomes layered, so it can only be a guide. It does say one thing clearly. At $D$ = 200 mm the slot would pass 122 W/m if the full 10 K were present across it. The layers on the outer walls allow only a fraction of that: the estimate is 12.5 W/m.
 
 ## 3. The three programs
 
@@ -106,7 +107,9 @@ At the four corners of the slot the heat flux is infinite, and for such corners 
 
 ### Refining the grid at 10 mm
 
-![Heat flow at D = 10 mm (Ra = 960) on finer and finer grids.](figures/grid.png)
+![Heat flow at D = 10 mm (Ra = 960) on finer and finer grids](figures/grid.png)
+
+*Heat flow at D = 10 mm (Ra = 960) on finer and finer grids.*
 
 The two programs start on opposite sides and approach each other.
 
@@ -134,9 +137,11 @@ At small Rayleigh numbers the heat carried by the air grows with $Ra^2$, as symm
 
 ## 5. Heat flow and slot size
 
-![Heat flow over the Rayleigh number.](figures/heat.png)
+![Heat flow over the Rayleigh number](figures/heat.png)
 
-Heat flow $Q/(k\,\Delta T)$. The standard grid has 7824 cells, the finer one 17 604.
+*Heat flow over the Rayleigh number.*
+
+Heat flow $Q/(k \Delta T)$. The standard grid has 7824 cells, the finer one 17 604.
 
 | D, mm | Ra | Elmer, standard | OpenFOAM, standard | OpenFOAM, finer | W per metre | times conduction |
 |---|---|---|---|---|---|---|
@@ -155,13 +160,15 @@ There are three regimes. Below 2 mm the air circulates, but so slowly that it ca
 
 ## 6. The slot of 0.2 m
 
-![Heat flow over time. The free-fall time is $\sqrt{D/(g\beta\Delta T)}$: 0.39 s at 50 mm, 0.78 s at 200 mm.](figures/history.png)
+![Heat flow over time](figures/history.png)
 
-The run starts with still air at 298 K everywhere. At first the outer walls only warm and cool their own chamber. After some 100 free-fall times at 50 mm, and 200 at 200 mm, the warm air has filled its chamber from the ceiling down to the slot, and the exchange begins. At 50 mm the flow then settles to a steady state. At 200 mm it does not. On the finest grid the heat through the slot swings between 7 and 30 W/m, while the walls, behind a large store of air, hardly notice.
+*Heat flow over time, in units of the free-fall time of the slot: 0.39 s at 50 mm, 0.78 s at 200 mm.*
+
+The run starts with still air at 298 K everywhere. Times are counted in free-fall times $\sqrt{D/(g\beta\Delta T)}$, roughly the time in which a parcel of warm air rises by the height of the slot. At first the outer walls only warm and cool their own chamber. After some 100 free-fall times at 50 mm, and 200 at 200 mm, the warm air has filled its chamber from the ceiling down to the slot, and the exchange begins. At 50 mm the flow then settles to a steady state, after some 700 free-fall times. At 200 mm it does not. On the finest grid the heat through the slot swings between 7 and 30 W/m, while the walls, behind a large store of air, hardly notice.
 
 The means below are taken from 450 free-fall times on, up to 1000 on the finest grid and 800 on the others. These grids are finer near the outer walls than those of the smaller slots: the first cell measures 2.6 mm on the finest one, and the moving layer of air is about 8 mm thick. Only OpenFOAM was used here, so this case has no second program behind it.
 
-| cells | $Q/(k\,\Delta T)$ at the walls | W per metre | through the slot | its fluctuation (standard deviation) |
+| cells | $Q/(k \Delta T)$ at the walls | W per metre | through the slot | its fluctuation (standard deviation) |
 |---|---|---|---|---|
 | 4512 | 71.7 | 18.8 | 17.5 | 1.8 |
 | 7824 | 71.4 | 18.7 | 18.2 | 2.8 |
