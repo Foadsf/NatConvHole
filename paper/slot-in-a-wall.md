@@ -17,11 +17,19 @@ With all lengths in proportion to the slot height $D$ and a temperature differen
 
 At 10 mm OpenFOAM and Elmer are 2 % apart on the finest grid. Extrapolated to vanishing cells they agree within 0.5 %. Elmer covers slots up to 20 mm; the results for larger ones come from OpenFOAM alone. Both programs were driven by the same parametric model in Elmer Studio, which had to be extended and repaired first; the repairs are listed in section 7.
 
+![Temperature and flow at four slot heights](figures/fields.png)
+
+*Temperature and flow at four slot heights, OpenFOAM, drawn at the same size because all lengths scale with D. The first three are steady, the last is a moment of a fluctuating flow. The numbers are the heat per metre of slot.*
+
+![The 0.2 m slot in motion](figures/flow.gif)
+
+*The 0.2 m slot in motion: 47 seconds of the computed flow on the finest grid, shown three times faster than real time. Colour is temperature, the dashes drift with the air. How strongly the flow swings still depends on the grid (section 6).*
+
 ## 1. The problem
 
-![Temperature and streamlines at four sizes, OpenFOAM](figures/fields.png)
+![How the heat travels](figures/how.png)
 
-*Temperature and streamlines at four sizes, OpenFOAM. All lengths are scaled with D. The first three are steady, the last is a moment of a fluctuating flow.*
+*How the heat travels: the flow through the 0.2 m slot, averaged over seven minutes. Colour is temperature, the fine lines follow the air. Air rises along the warm wall (1), collects under the ceiling (2) and leaves through the upper half of the slot (3). On the other side it cools and sinks along the cold wall (4), collects on the floor (5) and returns through the lower half (6). The arrows show the mean speed in the slot, up to 0.10 m/s.*
 
 Two chambers, each $5D$ deep and $10D$ high, are joined by a horizontal slot of height $D$ in the middle of a wall that is $0.1D$ thick. The outer vertical walls are held at 303 K and 293 K. The top, the bottom and the wall with the slot are insulated. All walls stop the air. The model is two-dimensional: the slot is infinitely long in the third direction, and heat flows are per metre of slot.
 
@@ -137,9 +145,9 @@ At small Rayleigh numbers the heat carried by the air grows with $Ra^2$, as symm
 
 ## 5. Heat flow and slot size
 
-![Heat flow over the Rayleigh number](figures/heat.png)
+![Heat flow and slot height](figures/heat.png)
 
-*Heat flow over the Rayleigh number.*
+*Heat flow and slot height for a difference of 10 K; both axes are logarithmic. Each point is from the finest grid of that case. Dashed: conduction alone, and the estimate of section 2. To get $Q/(k \Delta T)$, divide by 0.262 W/m.*
 
 Heat flow $Q/(k \Delta T)$. The standard grid has 7824 cells, the finer one 17 604.
 
@@ -160,9 +168,9 @@ There are three regimes. Below 2 mm the air circulates, but so slowly that it ca
 
 ## 6. The slot of 0.2 m
 
-![Heat flow over time](figures/history.png)
+![From still air to exchange](figures/history.png)
 
-*Heat flow over time, in units of the free-fall time of the slot: 0.39 s at 50 mm, 0.78 s at 200 mm.*
+*From still air to exchange. Top: temperature and flow at 200 mm at four moments. Below: the heat flow over time, with those moments marked. Colours as in the figures before.*
 
 The run starts with still air at 298 K everywhere. Times are counted in free-fall times $\sqrt{D/(g\beta\Delta T)}$, roughly the time in which a parcel of warm air rises by the height of the slot. At first the outer walls only warm and cool their own chamber. After some 100 free-fall times at 50 mm, and 200 at 200 mm, the warm air has filled its chamber from the ceiling down to the slot, and the exchange begins. At 50 mm the flow then settles to a steady state, after some 700 free-fall times. At 200 mm it does not. On the finest grid the heat through the slot swings between 7 and 30 W/m, while the walls, behind a large store of air, hardly notice.
 
@@ -178,7 +186,7 @@ The heat flow at the walls is the same on all three grids within 0.5 %. The stre
 
 On the finest grid each wall passes 18.7 W/m and the slot 18.4 ± 0.5 W/m (the uncertainty of the mean), so the heat balance closes. About 4.6 litres of air per second and metre of slot flow each way. At that rate the air of a chamber is replaced once in seven minutes.
 
-**Why it is more than the estimate.** The estimate of section 2 treats each chamber as evenly mixed and gives 12.5 W/m. The computed chambers are in two layers, with the slot between them. On the warm side the air is on average 3.6 K above the mean temperature in the upper half, but 1.4 K *below* it in the lower half, where the cold air from the other side spreads over the floor. The lower half of the warm wall therefore faces a difference of 6.4 K instead of 4 K. With the wall formula applied to the two halves one by one, the result is about 16 W/m. The rest is within what such a formula can promise.
+**Why it is more than the estimate.** The estimate of section 2 treats each chamber as evenly mixed and gives 12.5 W/m. The computed chambers are in two layers, with the slot between them. On the warm side the air above the slot is on average 3.6 K warmer than the mean temperature. The air below the slot is 1.4 K *colder* than it, because the cold air from the other side spreads over the floor. The lower half of the warm wall therefore faces a difference of 6.4 K instead of 4 K. With the wall formula applied to the two halves one by one, the result is about 16 W/m. The rest is within what such a formula can promise.
 
 **What limits it.** With the full 10 K across it the slot would pass 122 W/m. In the computed flow the two streams that pass each other in the slot differ by only 3.4 K on average, and most of the 10 K is spent in the layers on the outer walls. By the same estimate, a slot without any resistance would raise the heat flow from 12.5 to 17 W/m, by about a third.
 
@@ -214,6 +222,8 @@ $ python scripts/slot.py elmer D=10[mm]
 $ python scripts/transient.py 200 1.5 20 3 200 250 5
 $ python scripts/spectral_slot.py --R 2 --Ra 0,10,100,300 --n 28
 $ python scripts/pdae_study.py 2 2:100:24 2:300:28
+$ python scripts/figures.py grid heat
+$ python scripts/visuals.py how
 ```
 
 ## References
