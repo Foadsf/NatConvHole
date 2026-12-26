@@ -6,7 +6,7 @@ Foad S. Farimani, December 2026
 
 ## Summary
 
-An insulated wall separates warm air from cold air. It has a slot. Warm air leaves through the upper half of the slot, cold air returns through the lower half. This paper computes the heat that passes, in two dimensions, for slots from 1 mm to 200 mm high, with three programs that share no code: OpenFOAM (finite volumes), Elmer (finite elements) and pdae-asymp (polynomials without a mesh).
+An insulated wall separates warm air from cold air. It has a slot. Warm air leaves through the upper half of the slot, cold air returns through the lower half. This paper computes the heat that passes, in two dimensions, for slots from 1 mm to 200 mm high. OpenFOAM (finite volumes) covers the whole range, Elmer (finite elements) the slots up to 20 mm. A third program, pdae-asymp (polynomials without a mesh), only checks weak flow in a simplified shape, against a reference of its own. The three share no code.
 
 With all lengths in proportion to the slot height $D$ and a temperature difference of 10 K:
 
