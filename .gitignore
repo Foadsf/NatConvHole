@@ -33,3 +33,8 @@ Temporary Items
 git filter-branch --force --index-filter \
   'git rm --cached --ignore-unmatch .DS_Store' \
   --prune-empty --tag-name-filter cat -- --all
+
+# solver runs
+scripts/work/
+scripts/results/
+__pycache__/
